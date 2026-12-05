@@ -9,9 +9,10 @@
 :root{--primary:#1a1a2e;--secondary:#e94560;--gold:#d4af37;--bg:#f5f5f5;--white:#fff;--wa:#25D366;--green:#27ae60;--red:#c0392b}
 *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Tahoma,sans-serif}
 body{background:var(--bg);color:#333;line-height:1.6}
-header{background:linear-gradient(rgba(26,26,46,0.75),rgba(26,26,46,0.75)),url('https://loremflickr.com/1920/1080/barber,shop?lock=10');background-size:cover;background-position:center;height:80vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;color:var(--white);padding:20px;background-color:#1a1a2e}
-header h1{font-size:3.5rem;margin-bottom:15px;color:var(--gold);text-shadow:2px 2px 8px rgba(0,0,0,0.8)}
-header p{font-size:1.3rem;margin-bottom:25px;max-width:600px}
+header{background:linear-gradient(135deg,#1a1a2e 0%,#16213e 50%,#0f3460 100%);height:80vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;color:var(--white);padding:20px;position:relative;overflow:hidden}
+header::before{content:'💈';position:absolute;font-size:20rem;opacity:0.05;top:50%;left:50%;transform:translate(-50%,-50%)}
+header h1{font-size:3.5rem;margin-bottom:15px;color:var(--gold);text-shadow:2px 2px 8px rgba(0,0,0,0.8);position:relative;z-index:1}
+header p{font-size:1.3rem;margin-bottom:25px;max-width:600px;position:relative;z-index:1}
 .btn{display:inline-block;background:var(--secondary);color:var(--white);padding:14px 35px;text-decoration:none;border-radius:50px;font-weight:bold;transition:.3s;font-size:1.1rem;margin:5px}
 .btn:hover{background:var(--gold);color:var(--primary)}
 .btn-gold{background:var(--gold);color:var(--primary)}
@@ -41,8 +42,10 @@ h2::after{content:'';display:block;width:50%;height:4px;background:var(--seconda
 .qr-code{background:var(--white);padding:20px;border-radius:15px;display:inline-block;margin:20px 0}
 .qr-code img{width:200px;height:200px}
 .gallery-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:15px;margin-top:30px}
-.gallery-grid img{width:100%;height:220px;object-fit:cover;border-radius:15px;transition:.3s;background:linear-gradient(135deg,#1a1a2e,#e94560)}
-.gallery-grid img:hover{transform:scale(1.05)}
+.gallery-item{background:linear-gradient(135deg,#1a1a2e,#e94560);height:220px;border-radius:15px;display:flex;flex-direction:column;justify-content:center;align-items:center;color:var(--white);transition:.3s;cursor:pointer}
+.gallery-item:hover{transform:scale(1.05);box-shadow:0 8px 25px rgba(0,0,0,0.2)}
+.gallery-item i{font-size:4rem;margin-bottom:15px;color:var(--gold)}
+.gallery-item h3{font-size:1.3rem;color:var(--gold)}
 .contact-info{display:flex;flex-wrap:wrap;justify-content:center;gap:30px;margin-top:30px}
 .contact-card{background:var(--white);padding:25px;border-radius:15px;box-shadow:0 4px 15px rgba(0,0,0,0.08);flex:1;min-width:250px;border-top:4px solid var(--gold)}
 .contact-card h3{color:var(--primary);margin-bottom:15px;text-align:center}
@@ -130,10 +133,10 @@ footer p{color:var(--gold)}
 <section id="gallery">
 <h2>من أعمالنا</h2>
 <div class="gallery-grid">
-<img src="https://loremflickr.com/500/500/barber,chair?lock=21" alt="كرسي الحلاقة">
-<img src="https://loremflickr.com/500/500/barber,tools?lock=22" alt="أدوات الحلاقة">
-<img src="https://loremflickr.com/500/500,beard,trim?lock=23" alt="تهذيب اللحية">
-<img src="https://loremflickr.com/500/500,barbershop,interior?lock=24" alt="داخل الصالون">
+<div class="gallery-item"><i class="fas fa-cut"></i><h3>قص احترافي</h3></div>
+<div class="gallery-item"><i class="fas fa-tools"></i><h3>أدوات حديثة</h3></div>
+<div class="gallery-item"><i class="fas fa-user-tie"></i><h3>تهذيب لحية</h3></div>
+<div class="gallery-item"><i class="fas fa-store"></i><h3>صالون عصري</h3></div>
 </div>
 </section>
 <section id="contact">
