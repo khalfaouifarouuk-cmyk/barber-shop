@@ -6,14 +6,14 @@
 <title>صالون الأناقة | Barber Shop</title>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 <style>
-:root{--primary:#2c3e50;--secondary:#e74c3c;--gold:#f39c12;--bg:#f8f9fa;--white:#fff;--wa:#25D366}
+:root{--primary:#1a1a2e;--secondary:#e94560;--gold:#d4af37;--bg:#f8f9fa;--white:#fff;--wa:#25D366}
 *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Tahoma,sans-serif}
 body{background:var(--bg);color:#333;line-height:1.6}
-header{background:linear-gradient(rgba(44,62,80,0.7),rgba(44,62,80,0.7)),url('https://images.pexels.com/photos/1133957/pexels-photo-1133957.jpeg?auto=compress&cs=tinysrgb&w=1920');background-size:cover;background-position:center;background-color:#2c3e50;height:80vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;color:var(--white);padding:20px}
+header{background:linear-gradient(rgba(26,26,46,0.7),rgba(26,26,46,0.7)),url('hero.jpg');background-size:cover;background-position:center;background-color:#1a1a2e;height:85vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;color:var(--white);padding:20px}
 header h1{font-size:3.5rem;margin-bottom:15px;color:var(--gold);text-shadow:2px 2px 8px rgba(0,0,0,0.8)}
 header p{font-size:1.3rem;margin-bottom:25px;max-width:600px}
 .btn{display:inline-block;background:var(--secondary);color:var(--white);padding:14px 35px;text-decoration:none;border-radius:50px;font-weight:bold;transition:.3s;font-size:1.1rem;margin:5px}
-.btn:hover{background:var(--gold);color:var(--primary)}
+.btn:hover{background:var(--gold);color:var(--primary);transform:translateY(-3px)}
 .btn-gold{background:var(--gold);color:var(--primary)}
 section{padding:60px 20px;max-width:1000px;margin:0 auto;text-align:center}
 h2{font-size:2.2rem;color:var(--primary);margin-bottom:30px;display:inline-block}
@@ -35,13 +35,13 @@ h2::after{content:'';display:block;width:50%;height:4px;background:var(--seconda
 .form-group input:focus,.form-group select:focus{border-color:var(--secondary);outline:none}
 .submit-btn{width:100%;background:var(--secondary);color:var(--white);padding:15px;border:none;border-radius:50px;font-size:1.1rem;font-weight:bold;cursor:pointer;transition:.3s}
 .submit-btn:hover{background:var(--gold);color:var(--primary)}
+.gallery-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:15px;margin-top:30px}
+.gallery-grid img{width:100%;height:250px;object-fit:cover;border-radius:15px;transition:.3s;box-shadow:0 4px 15px rgba(0,0,0,0.1)}
+.gallery-grid img:hover{transform:scale(1.05);box-shadow:0 8px 25px rgba(0,0,0,0.2)}
 .qr-section{background:var(--primary);color:var(--white);padding:40px 20px;border-radius:15px;margin-top:30px}
 .qr-section h3{color:var(--gold);margin-bottom:20px}
 .qr-code{background:var(--white);padding:20px;border-radius:15px;display:inline-block;margin:20px 0}
 .qr-code img{width:200px;height:200px}
-.gallery-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:15px;margin-top:30px}
-.gallery-grid img{width:100%;height:220px;object-fit:cover;border-radius:15px;transition:.3s;background:linear-gradient(135deg,#2c3e50,#e74c3c)}
-.gallery-grid img:hover{transform:scale(1.05)}
 .contact-info{display:flex;flex-wrap:wrap;justify-content:center;gap:30px;margin-top:30px}
 .contact-card{background:var(--white);padding:25px;border-radius:15px;box-shadow:0 4px 15px rgba(0,0,0,0.08);flex:1;min-width:250px;border-top:4px solid var(--gold)}
 .contact-card h3{color:var(--primary);margin-bottom:15px;text-align:center}
@@ -95,10 +95,13 @@ footer p{color:var(--gold)}
 <section id="gallery">
 <h2>من أعمالنا</h2>
 <div class="gallery-grid">
-<img src="https://images.pexels.com/photos/1133957/pexels-photo-1133957.jpeg?auto=compress&cs=tinysrgb&w=500" alt="حلاق يعمل">
-<img src="https://images.pexels.com/photos/2098368/pexels-photo-2098368.jpeg?auto=compress&cs=tinysrgb&w=500" alt="أدوات الحلاقة">
-<img src="https://images.pexels.com/photos/1043471/pexels-photo-1043471.jpeg?auto=compress&cs=tinysrgb&w=500" alt="تهذيب لحية">
-<img src="https://images.pexels.com/photos/1625303/pexels-photo-1625303.jpeg?auto=compress&cs=tinysrgb&w=500" alt="صالون رجالي">
+<img src="work1.jpg" alt="أدوات احترافية">
+<img src="work2.jpg" alt="شعار الصالون">
+<img src="work3.jpg" alt="تهذيب اللحية">
+<img src="work4.jpg" alt="العناية بالزبون">
+<img src="work5.jpg" alt="قصة fade">
+<img src="work6.jpg" alt="قصة كلاسيكية">
+<img src="work7.jpg" alt="تصميم شعر">
 </div>
 </section>
 <section id="qr">
