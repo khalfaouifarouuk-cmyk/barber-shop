@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>صالون الأناقة | Barber Shop</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+:root{--primary:#1a1a2e;--secondary:#e94560;--gold:#d4af37;--bg:#f5f5f5;--white:#fff;--wa:#25D366;--green:#27ae60;--red:#c0392b}
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Tahoma,sans-serif}
+body{background:var(--bg);color:#333;line-height:1.6}
+header{background:linear-gradient(rgba(26,26,46,0.8),rgba(26,26,46,0.8)),url('https://images.pexels.com/photos/1152994/pexels-photo-1152994.jpeg?auto=compress&cs=tinysrgb&w=1920');background-size:cover;background-position:center;height:80vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;color:var(--white);padding:20px}
+header h1{font-size:3.5rem;margin-bottom:15px;color:var(--gold);text-shadow:2px 2px 8px rgba(0,0,0,0.8)}
+header p{font-size:1.3rem;margin-bottom:25px;max-width:600px}
+.btn{display:inline-block;background:var(--secondary);color:var(--white);padding:14px 35px;text-decoration:none;border-radius:50px;font-weight:bold;transition:.3s;font-size:1.1rem;margin:5px}
+.btn:hover{background:var(--gold);color:var(--primary)}
+.btn-gold{background:var(--gold);color:var(--primary)}
+section{padding:60px 20px;max-width:1000px;margin:0 auto;text-align:center}
+h2{font-size:2.2rem;color:var(--primary);margin-bottom:30px;display:inline-block}
+h2::after{content:'';display:block;width:50%;height:4px;background:var(--secondary);margin:10px auto 0;border-radius:2px}
+.status-bar{background:var(--white);padding:20px;border-radius:15px;box-shadow:0 4px 15px rgba(0,0,0,0.1);margin-bottom:30px;display:flex;align-items:center;justify-content:center;gap:15px;flex-wrap:wrap}
+.status-dot{width:15px;height:15px;border-radius:50%;display:inline-block}
+.status-dot.available{background:var(--green);box-shadow:0 0 10px var(--green);animation:pulse-green 2s infinite}
+@keyframes pulse-green{0%{box-shadow:0 0 0 0 rgba(39,174,96,0.7)}70%{box-shadow:0 0 0 15px rgba(39,174,96,0)}100%{box-shadow:0 0 0 0 rgba(39,174,96,0)}}
+.status-text{font-size:1.2rem;font-weight:bold}
+.services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px;margin-top:30px}
+.service-card{background:var(--white);padding:25px;border-radius:15px;box-shadow:0 4px 15px rgba(0,0,0,0.08);transition:.3s;border-top:4px solid var(--secondary)}
+.service-card:hover{transform:translateY(-8px);box-shadow:0 8px 25px rgba(0,0,0,0.12)}
+.service-card i{font-size:2.5rem;color:var(--secondary);margin-bottom:15px}
+.service-card h3{color:var(--primary);margin-bottom:10px}
+.service-card .price{color:var(--gold);font-weight:bold;font-size:1.3rem}
+.booking-form{background:var(--white);padding:30px;border-radius:15px;box-shadow:0 4px 20px rgba(0,0,0,0.1);max-width:500px;margin:30px auto;text-align:right}
+.form-group{margin-bottom:20px}
+.form-group label{display:block;margin-bottom:8px;font-weight:bold;color:var(--primary)}
+.form-group input,.form-group select{width:100%;padding:12px;border:2px solid #ddd;border-radius:8px;font-size:1rem;transition:.3s}
+.form-group input:focus,.form-group select:focus{border-color:var(--secondary);outline:none}
+.submit-btn{width:100%;background:var(--secondary);color:var(--white);padding:15px;border:none;border-radius:50px;font-size:1.1rem;font-weight:bold;cursor:pointer;transition:.3s}
+.submit-btn:hover{background:var(--gold);color:var(--primary)}
+.qr-section{background:var(--primary);color:var(--white);padding:40px 20px;border-radius:15px;margin-top:30px}
+.qr-section h3{color:var(--gold);margin-bottom:20px}
+.qr-code{background:var(--white);padding:20px;border-radius:15px;display:inline-block;margin:20px 0}
+.qr-code img{width:200px;height:200px}
+.gallery-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:15px;margin-top:30px}
+.gallery-grid img{width:100%;height:220px;object-fit:cover;border-radius:15px;transition:.3s}
+.gallery-grid img:hover{transform:scale(1.05)}
+.contact-info{display:flex;flex-wrap:wrap;justify-content:center;gap:30px;margin-top:30px}
+.contact-card{background:var(--white);padding:25px;border-radius:15px;box-shadow:0 4px 15px rgba(0,0,0,0.08);flex:1;min-width:250px;border-top:4px solid var(--gold)}
+.contact-card h3{color:var(--primary);margin-bottom:15px;text-align:center}
+.contact-card p{margin-bottom:10px;display:flex;align-items:center;gap:10px;justify-content:center}
+.social-links{margin-top:20px;display:flex;justify-content:center;gap:15px}
+.social-links a{color:var(--primary);font-size:1.8rem;text-decoration:none;transition:.3s}
+.social-links a:hover{color:var(--secondary);transform:scale(1.2)}
+.whatsapp-float{position:fixed;bottom:30px;left:30px;background:var(--wa);color:#fff;width:65px;height:65px;border-radius:50%;display:flex;justify-content:center;align-items:center;font-size:32px;box-shadow:2px 2px 15px rgba(0,0,0,0.3);text-decoration:none;z-index:1000;animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(37,211,102,0.7)}70%{box-shadow:0 0 0 20px rgba(37,211,102,0)}100%{box-shadow:0 0 0 0 rgba(37,211,102,0)}}
+footer{background:var(--primary);color:var(--white);text-align:center;padding:25px;margin-top:40px}
+footer p{color:var(--gold)}
+@media(max-width:768px){header h1{font-size:2.5rem}.contact-info{flex-direction:column}}
+</style>
+</head>
+<body>
+<header>
+<h1>💈 صالون الأناقة</h1>
+<p>احترف الحلاقة الرجالية بأحدث التقنيات وأفضل الأسعار</p>
+<a href="#booking" class="btn">احجز موعدك الآن</a>
+<a href="#services" class="btn btn-gold">شوف خدماتنا</a>
+</header>
+<section id="status">
+<h2>حالة الصالون</h2>
+<div class="status-bar">
+<span class="status-dot available"></span>
+<span class="status-text" style="color:var(--green)">الحلاق متاح الآن - تفضل!</span>
+</div>
+<p style="color:#666;font-size:0.9rem">💡 يمكنك الحجز مباشرة أو المجيء للصالون</p>
+</section>
+<section id="services">
+<h2>خدماتنا</h2>
+<div class="services-grid">
+<div class="service-card"><i class="fas fa-cut"></i><h3>قص شعر</h3><p>قص احترافي بأحدث الصيحات</p><span class="price">500 د.ج</span></div>
+<div class="service-card"><i class="fas fa-user"></i><h3>تهذيب اللحية</h3><p>تشكيل وتهذيب اللحية</p><span class="price">300 د.ج</span></div>
+<div class="service-card"><i class="fas fa-paint-brush"></i><h3>صبغة شعر</h3><p>صبغات احترافية بألوان متعددة</p><span class="price">1500 د.ج</span></div>
+<div class="service-card"><i class="fas fa-spa"></i><h3>عناية بالبشرة</h3><p>تنظيف وترطيب البشرة</p><span class="price">800 د.ج</span></div>
+<div class="service-card"><i class="fas fa-baby"></i><h3>قص أطفال</h3><p>قص لطيف ومريح للأطفال</p><span class="price">400 د.ج</span></div>
+<div class="service-card"><i class="fas fa-star"></i><h3>باقة كاملة</h3><p>قص + لحية + عناية</p><span class="price">1200 د.ج</span></div>
+</div>
+</section>
+<section id="booking">
+<h2>احجز موعدك</h2>
+<p style="margin-bottom:20px;color:#666">املأ النموذج وسنؤكد حجزك عبر واتساب</p>
+<div class="booking-form">
+<div class="form-group">
+<label><i class="fas fa-user"></i> الاسم الكامل</label>
+<input type="text" id="clientName" placeholder="أدخل اسمك">
+</div>
+<div class="form-group">
+<label><i class="fas fa-phone"></i> رقم الهاتف</label>
+<input type="tel" id="clientPhone" placeholder="0551234567">
+</div>
+<div class="form-group">
+<label><i class="fas fa-cut"></i> الخدمة</label>
+<select id="service">
+<option value="قص شعر">قص شعر - 500 د.ج</option>
+<option value="تهذيب لحية">تهذيب لحية - 300 د.ج</option>
+<option value="صبغة شعر">صبغة شعر - 1500 د.ج</option>
+<option value="عناية بالبشرة">عناية بالبشرة - 800 د.ج</option>
+<option value="قص أطفال">قص أطفال - 400 د.ج</option>
+<option value="باقة كاملة">باقة كاملة - 1200 د.ج</option>
+</select>
+</div>
+<div class="form-group">
+<label><i class="fas fa-calendar"></i> التاريخ</label>
+<input type="date" id="bookingDate">
+</div>
+<div class="form-group">
+<label><i class="fas fa-clock"></i> الوقت</label>
+<input type="time" id="bookingTime">
+</div>
+<button class="submit-btn" onclick="sendBooking()"><i class="fab fa-whatsapp"></i> تأكيد الحجز عبر واتساب</button>
+</div>
+</section>
+<section id="qr">
+<div class="qr-section">
+<h3><i class="fas fa-qrcode"></i> امسح الكود واحجز مباشرة!</h3>
+<p>ضع هذا الكود في صالونك ليجد الزبائن طريقهم إليك بسهولة</p>
+<div class="qr-code">
+<img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=https://khalfaouifarouuk-cmyk.github.io/barber-shop/" alt="QR Code">
+</div>
+<p style="color:var(--gold);margin-top:15px">📱 امسح بكاميرا هاتفك</p>
+</div>
+</section>
+<section id="gallery">
+<h2>من أعمالنا</h2>
+<div class="gallery-grid">
+<img src="https://images.pexels.com/photos/1152994/pexels-photo-1152994.jpeg?auto=compress&cs=tinysrgb&w=500" alt="عمل 1">
+<img src="https://images.pexels.com/photos/2098368/pexels-photo-2098368.jpeg?auto=compress&cs=tinysrgb&w=500" alt="عمل 2">
+<img src="https://images.pexels.com/photos/1681010/pexels-photo-1681010.jpeg?auto=compress&cs=tinysrgb&w=500" alt="عمل 3">
+<img src="https://images.pexels.com/photos/3992656/pexels-photo-3992656.jpeg?auto=compress&cs=tinysrgb&w=500" alt="عمل 4">
+</div>
+</section>
+<section id="contact">
+<h2>تواصل معنا</h2>
+<div class="contact-info">
+<div class="contact-card">
+<h3><i class="fas fa-clock"></i> مواعيد العمل</h3>
+<p><i class="fas fa-calendar-day"></i> السبت - الخميس: 9:00 ص - 9:00 م</p>
+<p><i class="fas fa-calendar-day"></i> الجمعة: 2:00 م - 9:00 م</p>
+</div>
+<div class="contact-card">
+<h3><i class="fas fa-map-marker-alt"></i> العنوان</h3>
+<p><i class="fas fa-map-pin"></i> شارع ديدوش مراد، الجزائر العاصمة</p>
+<p><i class="fas fa-phone"></i> +213 551 837 779</p>
+<div class="social-links">
+<a href="#"><i class="fab fa-instagram"></i></a>
+<a href="#"><i class="fab fa-facebook"></i></a>
+<a href="#"><i class="fab fa-tiktok"></i></a>
+</div>
+</div>
+</div>
+</section>
+<footer><p>© 2024 صالون الأناقة. جميع الحقوق محفوظة.</p></footer>
+<a href="https://wa.me/213551837779?text=مرحباً،%20أريد%20حجز%20موعد" class="whatsapp-float" target="_blank"><i class="fab fa-whatsapp"></i></a>
+<script>
+function sendBooking(){
+const name=document.getElementById('clientName').value;
+const phone=document.getElementById('clientPhone').value;
+const service=document.getElementById('service').value;
+const date=document.getElementById('bookingDate').value;
+const time=document.getElementById('bookingTime').value;
+if(!name||!phone||!date||!time){
+alert('⚠️ يرجى ملء جميع الحقول!');
+return;
+}
+const message='مرحباً، أريد حجز موعد:%0A%0A👤 الاسم: '+name+'%0A📱 الهاتف: '+phone+'%0A💈 الخدمة: '+service+'%0A📅 التاريخ: '+date+'%0A⏰ الوقت: '+time+'%0A%0Aأرجو تأكيد الحجز.';
+window.open('https://wa.me/213551837779?text='+message,'_blank');
+}
+document.getElementById('bookingDate').min=new Date().toISOString().split('T')[0];
+</script>
+</body>
+</html>
